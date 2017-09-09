@@ -1,1 +1,1 @@
-Welcome to the spectnetide wiki!
+This is the documentation page
