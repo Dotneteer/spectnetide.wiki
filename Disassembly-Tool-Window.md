@@ -135,11 +135,76 @@ into a single one, but it does not do the same with other sections.*
 
 ## Label Commands
 
-*TBD*
+Using self-explaining label names instead of automatic ones (such as __`L12AF`__) would help
+you understand the code better. The Disassembly view supports a few comments that allow
+naming and renaming labels. The __`L`__ command accepts a hexadecimal address (label address)
+and an optional name. When you specify the name, that will be assigned to the address as its label.
+If you specify only the address, the IDE removes the label name from the address.
+
+Let's see an example! Use the __`G 04C2`__ command to navigate to the __4C2__ address of the ROM.
+This is the entry point of the cassette handling routines, namely the __SA_BYTES__ subroutine.
+As you can observe, the __4CB__ address is a jump instruction to the __4D0__ address.
+
+![No custom labels yet](./Figures/Disassembly/NoLabelsYet.png)
+
+Execute these commands after each other to give names to the labels:
+
+```
+L 04C2 SA_BYTES
+L 04D0 SA_BYTES_2
+```
+
+The disassembly view immediately shows the labels, and as you can see in the __4CB__ 
+jump instruction, the reference to the label is also updated with the custom name.
+
+![No custom labels yet](./Figures/Disassembly/LabelsAreThere.png)
+
+I guess, the `SA_BYTES_2` is not a good name. *The Complete Spectrum ROM
+Disassembly* Guide names it `SA_FLAG`. You can easily change the name with the
+`L 04D0 SA_FLAG` command. 
+
+There is another way. You can use the `RL 04D0` (*Retrieve Label*) command that 
+not only reads the label's name but prepares the `L 04D0 SA_BYTES_2` command line 
+so that you can modify and re-enter it:
+
+![Retrieve Label Command](./Figures/Disassembly/RLCommand.png)
+
+Fix the name (change it to __SA_FLAG__) and press Enter. The disassembly view
+gets immediately updated.
+
+![Label updates](./Figures/Disassembly/LabelUpdated.png)
+
+*__Note__: Labels must start with a letter or underscore (_), and may contain
+only letters and numbers, or the underscore character. Their maximum length
+is 16 characters.*
 
 ## Managing Comments
 
-*TBD*
+If something adds extra value to a disassembly list, a comment does.
+The IDE allows you to add both prefix comments (displayed above the Z80 
+instruction line) and suffix comments (shown to the right of a disassembly line).
+
+They follow the very same logic as labels. With the `P` command, 
+you can assign a prefix comment to a line. Pass its hexadecimal address and the 
+comment text. The `C` command works similarly, nonetheless, it creates a suffix
+comment.
+
+You can use the `RP` and `RC` commands to retrieve suffix and prefix comments
+for editing, respectively. Just as the `RL` command does, they prepare a
+command line for modification and re-entry.
+
+Take a look at the line __0095__ in this screenshot:
+
+![Comments explained](./Figures/Disassembly/CommentsExplained.png)
+
+I added the adornments of this line with these commands:
+
+```
+P 0095 THE TOKEN TABLE
+C 0095 All the tokens used by the Spectrum are ...
+```
+
+(Of course, I deliberately removed the long tail of the suffix comment.)
 
 ## Literals
  
