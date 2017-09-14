@@ -1,7 +1,10 @@
 {
   "ExpandedNodes": [
-    ""
+    "",
+    "\\Figures",
+    "\\Figures\\Debugging",
+    "\\Figures\\Disassembly"
   ],
-  "SelectedNode": "\\Home.md",
+  "SelectedNode": "\\Figures\\Disassembly\\BeforeLiteralDefinition.png",
   "PreviewInSolutionExplorer": false
 }

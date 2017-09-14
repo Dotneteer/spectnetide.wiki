@@ -208,10 +208,81 @@ C 0095 All the tokens used by the Spectrum are ...
 
 ## Literals
  
-*TBD*
+You can assign literals to values in the disassembly, similarly as you can 
+associate labels with addresses. However, literals are a bit different.
+While a label is a one-to-one association between a name and an address, 
+one or more literals can be associated with the very same value. Of course,
+a literal may have a single value.
+
+To be clear, here are a few Z80 disassembly instructions with values that can
+be associated with literals:
+
+```
+ld hl,#0205   ; --> #0205 
+add a,#AC     ; --> #AC
+ld (#4000),bc ; --> #4000
+```
+
+These instructions can be displayed in the disassembly this way, provided
+we set up the `KEY_TABLE_L`, `AC_VAL`, and `SMEM_START` literals with
+their proper value:
+
+```
+ld hl,KEY_TABLE_L 
+add a,AC_VAL
+ld (SMEM_START),bc
+```
+
+The disassembly view provides the __`D`__ command to let you add literals
+to other annotations. You can use these forms of the command:
+
+```
+D [address] [literal name]
+D [address]
+D [address] #
+```
+
+These commands use the disassembly line with a Z80 instruction that 
+starts at the specified _[address]_. If that very instruction has a 
+value, that value is associated with a _[literal name]_. The `#` 
+argument says that the value of the instruction should be associated
+with a literal that the same value as the one held by the instruction.
+
+*Fix it: 0058 --> 0074, #5C5D*
+
+Let's see these commands in action! Use the `G 0074` command to scroll
+to the `CH_ADD_P1` subroutine, as this figure shows:
+
+![Before literal definition](./Figures/Disassembly/BeforeLiteralDefinition.png)
+
+The instruction at __0074__, namely `ld hl,(#5C5D)` utilizes the __CH_ADD__
+system variable. To show this name instead of the hexadecimal value,
+type the __`D 0074 CH_ADD`__ command! It defines the literal __CH_ADD__ for 
+the value __5C5D__, and immediately replaces the value in the disassembly output:
+
+![After literal definition](./Figures/Disassembly/AfterLiteralDefinition.png)
+
+Now take a look at the instruction at __0078__! That one uses the 
+__5C5D__ value, too. The disassembler did not associate that value automatically 
+with __CH_ADD__. It cannot be entirely sure that the hexadecimal value 
+at the second instruction has the same semantic meaning, and thus can use the 
+same literal, as the first instruction at __0074__.
+
+You have to manually resolve this reference. You do not have to remember the
+name of the symbol that covers __5C5D__. Enter the __`D 0078 #`__ command,
+and the disassembler will automatically infer that association:
+
+![Literals resolved](./Figures/Disassembly/LiteralsResolved.png)
 
 ## Setting Up Breakpoints
 
-*TBD*
+With the command prompt in the disassembly view, you can manage breakpoints, too.
+These are the commands you can use:
+* `SB [address]`: Set a breakpoint at the specified address
+* `TB [address]`: Toggle a breakpoint
+* `RB [address]`: Remove a breakpoint
+* `EB`: Erase all breakpoints
+
+You can find more information about breakpoints in the [Debugging](Debugging) section.
 
 
