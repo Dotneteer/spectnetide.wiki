@@ -47,6 +47,7 @@ following display types:
 * __Bytes__: A series of bytes as the arguments of the `.defb` pragma
 * __Words__: A series of 16-bit words (`.defw` pragma)
 * __"Skip" section__: A `.skip` pragma that marks a segment out of interest.
+* __Calculator section__: A series of Spectrum 48K `RST #28` floating point calculator bytecodes.  
 
 The following figures demonstrate these segment types. Here, the section starting at __0013__
 is a Bytes (`.defb`) section, while the preceding one (__0000-0012__) is a disassembly section:
@@ -96,6 +97,7 @@ You can dynamically change the current memory map with the following commands:
 * __`MB`__: Byte section
 * __`MW`__: Word section
 * __`MS`__: Skip section
+* __`MC`__: Calculator section
 
 The commands accept two mandatory hexadecimal addresses; these are used as the
 start and end address of the section. Both addresses are inclusive.
