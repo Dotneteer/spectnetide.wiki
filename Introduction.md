@@ -24,7 +24,7 @@ The first time it might take time while VS loads the required NuGet packages.*)
 4. In Solution Explorer, use the context menu to set the __Spect.Net.VsPackage__ project
 in the __VsIntegration__ folder as the startup project.
 5. Go to the Properties page of the __Spect.Net.VsPackage__ project, and in the Debug tab
-set the VS 2017 `devenv.exe` file to run with the `/rootsuffix Epx` command line.
+set the VS 2017 `devenv.exe` file to run with the `/rootsuffix Exp` command line.
 This setting takes care starting the *Visual Studio Experimental Instance* with 
 the ZX Spectrum IDE loaded.
 6. Use the __Debug|Start Without Debugging__ command (Ctrl+F5) to run the project.
