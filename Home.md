@@ -19,7 +19,7 @@ The following sections help you obtain fundamental information about using __spe
 
 ### References
 
-[SpectNetIde Z80 Assembler Reference](./Reference/Z80Assembler/Z80-Assembler-Reference)
+[SpectNetIde Z80 Assembler Reference](Z80-Assembler-Reference)
 
 
 
