@@ -17,5 +17,10 @@ The following sections help you obtain fundamental information about using __spe
 ### Using the ZX Spectrum IDE
 [Disassembly Tool Window](Disassembly-Tool-Window)
 
+### References
+
+[SpectNetIde Z80 Assembler Reference](Reference/Z80Assembler/Z80-Assembler-Reference)
+
+
 
 
