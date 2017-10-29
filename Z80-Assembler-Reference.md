@@ -474,6 +474,36 @@ in the string is replaced with the correcponding byte. Tak a look at this code:
 Here, the __DEFM__ pragma emits 7 bytes for the seven characters (the first escape 
 sequence represents the copyrigh sign) : 0x7f, 0x20, 0x62, 0x69, 0x20, 0x6d, 0x65.
 
+### The DEFS pragma
+
+You can emit zero (```0x00```) bytes with this pragma. It accepts a single argument,
+the number of zeros to emit. This code sends 16 zeros to the generated output:
+
+```
+    .defs 16
+```
+
+### The FILLB pragma
+
+With __FILLB__, you can emit a particular count of a specific byte. The first argument
+of the pragma sets the count, the second specifies the byte to emit. This code emits 24
+bytes of ```#A5``` values:
+```
+    .fillb 24,#a5
+```
+
+### The FILLW pragma
+
+With __FILLW__, you can emit a particular count of a specific 16-bit word. The first argument
+of the pragma sets the count, the second specifies the word to emit. This code emits 8
+words (16 bytes) of ```#12A5``` values:
+```
+    .fillw 8,#12a5
+```
+
+Of course, the bytes of a word are emitted in LSB/MSB order.
+
+
 ### The SKIP pragma
 
 The __SKIP__ pragma &mdash; as its name suggests &mdash; skips the number of bytes
