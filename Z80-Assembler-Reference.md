@@ -305,7 +305,7 @@ jp (hl)
 jp (ix)
 jp (iy)
 ```
-The __spectnetide__ compiler uses the second notation
+The __spectnetide__ compiler accepts both notation.
 
 ### Expression Evaluation
 
